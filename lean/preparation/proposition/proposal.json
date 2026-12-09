@@ -1,0 +1,101 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n\\ge 1$ and let $\\lambda\\vdash n$.",
+      "id": "positive-size-partitions",
+      "lean_fragment": "∀ n : ℕ, 1 ≤ n → ∀ lam : Nat.Partition n,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each occurrence of a part $a$ in $\\lambda$, independently replace it by either one part $2a$ or two parts $a,a$. Sort the resulting parts into a partition of $2n$, and let $\\operatorname{Ev}(\\lambda)$ be the multiset of these outcomes.",
+      "id": "ev-replacement-multiset",
+      "lean_fragment": "def HSWEvCharacter.evTypes : List ℕ → List (List ℕ)\n  | [] => [[]]\n  | a :: l =>\n    (HSWEvCharacter.evTypes l).map (2 * a :: ·) ++\n      (HSWEvCharacter.evTypes l).map (fun τ => a :: a :: τ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $R_3(2n)$ consist of the partitions of $2n$ with at most three parts, each even.",
+      "id": "even-row-shapes",
+      "lean_fragment": "def HSWEvCharacter.R3 (m : ℕ) : Finset (Fin 3 → ℕ) :=\n  (Finset.Nat.antidiagonalTuple 3 m).filter fun μ =>\n    μ 1 ≤ μ 0 ∧ μ 2 ≤ μ 1 ∧ ∀ i, Even (μ i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each replacement choice contributes once, including when several choices yield the same cycle type. The Lean target pads the row shapes by zeros to length three and represents $\\chi^\\mu_\\tau$ by the coefficient of $x_1^{\\mu_1+2}x_2^{\\mu_2+1}x_3^{\\mu_3}$ in\n$$\n(x_1-x_2)(x_1-x_3)(x_2-x_3)\\prod_{a\\in\\tau}(x_1^a+x_2^a+x_3^a).\n$$\nThe classical Frobenius formula identifies this coefficient with the character value. The polynomial and the number of parts are invariant under reordering.",
+      "id": "frobenius-character-coefficient",
+      "lean_fragment": "noncomputable def HSWEvCharacter.powerSumProd (τ : List ℕ) : MvPolynomial (Fin 3) ℤ :=\n  (τ.map (MvPolynomial.psum (Fin 3) ℤ)).prod\n\nnoncomputable def HSWEvCharacter.vandermonde3 : MvPolynomial (Fin 3) ℤ :=\n  (X 0 - X 1) * (X 0 - X 2) * (X 1 - X 2)\n\n/-- The three-variable Frobenius coefficient for a padded shape and a cycle type. -/\nnoncomputable def HSWEvCharacter.frobChar (μ : Fin 3 → ℕ) (τ : List ℕ) : ℤ :=\n  (HSWEvCharacter.vandermonde3 * HSWEvCharacter.powerSumProd τ).coeff\n    (Finsupp.equivFunOnFinite.symm fun i => μ i + (2 - (i : ℕ)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\sum_{\\tau\\in\\operatorname{Ev}(\\lambda)}\\ \\sum_{\\mu\\in R_3(2n)}\n  (-1)^{\\ell(\\tau)}\\chi^\\mu_\\tau\n=\n\\sum_{\\tau\\in\\operatorname{Ev}(\\lambda)}\\chi^{(n,n)}_\\tau.",
+      "id": "signed-and-rectangular-sums",
+      "lean_fragment": "    ((HSWEvCharacter.evTypes lam.parts.toList).map fun τ =>\n        ∑ μ ∈ HSWEvCharacter.R3 (2 * n), (-1 : ℤ) ^ τ.length * HSWEvCharacter.frobChar μ τ).sum =\n      ((HSWEvCharacter.evTypes lam.parts.toList).map fun τ =>\n        HSWEvCharacter.frobChar ![n, n, 0] τ).sum",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-946a7c915415ffcf20a9520435344afefb039658",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target formalizes equation (2.4) through Frobenius coefficients, with each independent replacement counted once and all partitions of positive size included.",
+      "credit": "David J. Hemmer, Armin Straub, and Karlee J. Westrem state the pointwise conjecture on 2 September 2025 in arXiv:2509.02796v1 and establish the single-part-size cases in §§4–5. Tewodros Amdeberhan introduced the broader weighted question. The fixed TrureTuring theorem proves the general Frobenius coefficient identity.",
+      "motivation": "The paper relates sums of symmetric-group characters to Riordan numbers in special cases and asks whether the equality extends to partitions with mixed part sizes.",
+      "statement": "Let $n\\ge 1$ and let $\\lambda\\vdash n$. For each occurrence of a part $a$ in $\\lambda$, independently replace it by either one part $2a$ or two parts $a,a$. Sort the resulting parts into a partition of $2n$, and let $\\operatorname{Ev}(\\lambda)$ be the multiset of these outcomes. Let $R_3(2n)$ consist of the partitions of $2n$ with at most three parts, each even. For partitions $\\mu,\\tau\\vdash 2n$, let $\\chi^\\mu_\\tau$ be the ordinary irreducible character of the symmetric group $S_{2n}$ labeled by $\\mu$, evaluated at cycle type $\\tau$. Let $\\ell(\\tau)$ denote the number of parts of $\\tau$. Does the following identity hold for every such $\\lambda$?\n$$\n\\sum_{\\tau\\in\\operatorname{Ev}(\\lambda)}\\ \\sum_{\\mu\\in R_3(2n)}\n  (-1)^{\\ell(\\tau)}\\chi^\\mu_\\tau\n=\n\\sum_{\\tau\\in\\operatorname{Ev}(\\lambda)}\\chi^{(n,n)}_\\tau.\n$$",
+      "title": "Hemmer–Straub–Westrem Conjecture 2.3 on the Ev character identity"
+    },
+    "zh": {
+      "contribution": "Lean 用 Frobenius 系数表达式 (2.4)，逐次计入每一种独立替换，覆盖所有正大小的分拆。",
+      "credit": "David J. Hemmer、Armin Straub 和 Karlee J. Westrem 于 2025 年 9 月 2 日在 arXiv:2509.02796v1 陈述逐分拆猜想，并在第 4–5 节证明只有一种部件大小的情形。Tewodros Amdeberhan 提出了更一般的加权问题。固定的 TrureTuring 定理证明一般情形的 Frobenius 系数恒等式。",
+      "motivation": "论文在特例中将对称群特征标和与 Riordan 数联系起来，并追问等式是否对具有不同部件大小的分拆也成立。",
+      "statement": "设 $n\\ge 1$，$\\lambda\\vdash n$。对 $\\lambda$ 中每一次出现的部件 $a$，独立选择将其替换为一个部件 $2a$ 或两个部件 $a,a$。将所得部件排序，得到 $2n$ 的一个分拆。把所有这样得到的分拆记为多重集 $\\operatorname{Ev}(\\lambda)$。令 $R_3(2n)$ 为 $2n$ 的所有至多有三个部件且各部件均为偶数的分拆。对 $\\mu,\\tau\\vdash 2n$，记 $\\chi^\\mu_\\tau$ 为对称群 $S_{2n}$ 中由 $\\mu$ 标记的普通不可约特征标在循环型 $\\tau$ 上的值，并记 $\\ell(\\tau)$ 为 $\\tau$ 的部件数。对每个这样的 $\\lambda$，下列恒等式是否成立？\n$$\n\\sum_{\\tau\\in\\operatorname{Ev}(\\lambda)}\\ \\sum_{\\mu\\in R_3(2n)}\n  (-1)^{\\ell(\\tau)}\\chi^\\mu_\\tau\n=\n\\sum_{\\tau\\in\\operatorname{Ev}(\\lambda)}\\chi^{(n,n)}_\\tau.\n$$",
+      "title": "Hemmer–Straub–Westrem 猜想 2.3（Ev 特征标恒等式）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-075723-FE8D-HemmerStraubWestremEvCharacterIdentity",
+  "review_scope": {
+    "boundary_cases": "At n = 1, λ = (1) has the two Ev choices of cycle types (2) and (1,1). Zero padding permits all shapes of one to three rows, and repeated replacement outcomes contribute independently.",
+    "correspondence": {
+      "conclusion": "At each admissible partition the sum of the signed R₃ character values over all Ev choices equals the sum of the unsigned (n,n) character values over the same choices.",
+      "correspondence": "Sorting the output lists gives the source cycle types with multiplicities, since sorting preserves both the length and the power-sum product. The padded triples and the exponent shift (2,1,0) implement the three-variable Frobenius formula.",
+      "definitions": "Section 1 defines Ev with multiplicities and R₃ as the at-most-three-even-row family. Remark 1.1 supplies the two-row rectangle. Lemma 3.1 and equation (5.2) supply the ordinary-character interpretation.",
+      "hypotheses": "The size n is positive, the input is any partition of n, and the replacement choices act independently on positive part occurrences.",
+      "reviewer": "site-review-ICFpi3JPo0SAU7xqIbBDJxA4eyOrOBNyb-r3d51GA5M",
+      "scope": "The target covers the whole pointwise N = 1 identity. The earlier MathOverflow question, the weighted closed form, the all-N q-series and the explicit bijection are different source claims.",
+      "source_statement": "Conjecture 2.3, equation (2.4), arXiv:2509.02796v1, §2, p. 3, asks for the N = 1 equality at every positive-size partition. Section 6, p. 12, repeats its extension to mixed part sizes."
+    },
+    "dependencies": "The target imports Mathlib for partitions, fixed-sum tuples, shape vector notation and multivariate coefficients. The literature identifies the coefficient with the ordinary character. The solution imports the fixed TrureTuring result, and the target itself is independent of that proof.",
+    "domains": "All n are natural with n ≥ 1. The input has positive parts summing to n. Shapes are triples of natural numbers, cycle types are lists of positive lengths, and the coefficients and signed sums are integers.",
+    "nonvacuity": "The single-part partition (n) and the shape (2n,0,0) exist for every admitted n. Every Ev list enumerates exactly 2^r choices for r parts.",
+    "preparer": "site-publication-946a7c915415ffcf20a9520435344afefb039658",
+    "reviewer": "site-review-ICFpi3JPo0SAU7xqIbBDJxA4eyOrOBNyb-r3d51GA5M",
+    "source_sha256": "f07be5343b586dcf73065b3fdca6f6367adf75647f1e39bbc5ac6ceae400ef7e",
+    "target_digest": "b9eb2b2faca5ee26687002526893f55f5f5124c79faf5fd464639a14fec95724"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "David J. Hemmer",
+      "Armin Straub",
+      "Karlee J. Westrem"
+    ],
+    "locator": "arXiv:2509.02796v1, §2, Conjecture 2.3 (N = 1 version), equation (2.4), p. 3. See §1, pp. 1–2, for the definitions.",
+    "path": "README.md",
+    "prior_credit": "Hemmer, Straub, and Westrem pose the N = 1 case of Amdeberhan’s broader question and prove the identity for partitions with a single part size in §§4–5. The fixed TrureTuring declaration proves the full identity in the Frobenius coefficient model. The identification with ordinary character values comes from the classical Frobenius formula.",
+    "revision": "946a7c915415ffcf20a9520435344afefb039658",
+    "sha256": "f07be5343b586dcf73065b3fdca6f6367adf75647f1e39bbc5ac6ceae400ef7e"
+  },
+  "source_digest": "f07be5343b586dcf73065b3fdca6f6367adf75647f1e39bbc5ac6ceae400ef7e",
+  "sources": {
+    "README.md": {
+      "sha256": "f07be5343b586dcf73065b3fdca6f6367adf75647f1e39bbc5ac6ceae400ef7e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.Enumerative.Partition.Basic\nimport Mathlib.Data.Fin.Tuple.NatAntidiagonal\nimport Mathlib.LinearAlgebra.Matrix.Notation\nimport Mathlib.RingTheory.MvPolynomial.Symmetric.Defs\n\nopen MvPolynomial\nopen scoped BigOperators\n\nnoncomputable def HSWEvCharacter.powerSumProd (τ : List ℕ) : MvPolynomial (Fin 3) ℤ :=\n  (τ.map (MvPolynomial.psum (Fin 3) ℤ)).prod\n\nnoncomputable def HSWEvCharacter.vandermonde3 : MvPolynomial (Fin 3) ℤ :=\n  (X 0 - X 1) * (X 0 - X 2) * (X 1 - X 2)\n\n/-- The three-variable Frobenius coefficient for a padded shape and a cycle type. -/\nnoncomputable def HSWEvCharacter.frobChar (μ : Fin 3 → ℕ) (τ : List ℕ) : ℤ :=\n  (HSWEvCharacter.vandermonde3 * HSWEvCharacter.powerSumProd τ).coeff\n    (Finsupp.equivFunOnFinite.symm fun i => μ i + (2 - (i : ℕ)))\n\n/-- List the independent replacements, retaining every occurrence of each cycle type. -/\ndef HSWEvCharacter.evTypes : List ℕ → List (List ℕ)\n  | [] => [[]]\n  | a :: l =>\n    (HSWEvCharacter.evTypes l).map (2 * a :: ·) ++\n      (HSWEvCharacter.evTypes l).map (fun τ => a :: a :: τ)\n\n/-- Partitions of m with at most three parts, each even, padded by zeros. -/\ndef HSWEvCharacter.R3 (m : ℕ) : Finset (Fin 3 → ℕ) :=\n  (Finset.Nat.antidiagonalTuple 3 m).filter fun μ =>\n    μ 1 ≤ μ 0 ∧ μ 2 ≤ μ 1 ∧ ∀ i, Even (μ i)\n\n/-- Hemmer–Straub–Westrem, arXiv:2509.02796v1, Conjecture 2.3, equation (2.4). -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n → ∀ lam : Nat.Partition n,\n    ((HSWEvCharacter.evTypes lam.parts.toList).map fun τ =>\n        ∑ μ ∈ HSWEvCharacter.R3 (2 * n), (-1 : ℤ) ^ τ.length * HSWEvCharacter.frobChar μ τ).sum =\n      ((HSWEvCharacter.evTypes lam.parts.toList).map fun τ =>\n        HSWEvCharacter.frobChar ![n, n, 0] τ).sum\n",
+    "state": "preparing",
+    "target_digest": "b9eb2b2faca5ee26687002526893f55f5f5124c79faf5fd464639a14fec95724"
+  },
+  "target_id": "proposition"
+}
