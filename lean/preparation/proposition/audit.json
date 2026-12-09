@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The least admitted input is the partition (1) of 1. Section 2 works with positive sizes, while the separate series (6.2) explicitly starts at zero.",
+      "clause": "positive-size-partitions",
+      "conclusion": "Each admissible partition must satisfy the single equality between its signed even-row sum and its rectangular-character sum.",
+      "definitions": "Nat.Partition n represents a multiset of positive natural parts of sum n, which is equivalent to the usual decreasing sequence of positive parts.",
+      "dependencies": "The quantifier uses Mathlib Nat.Partition n and converts its multiset of parts to a list for the common Ev enumeration.",
+      "hypotheses": "The sole size guard is n ≥ 1. The partition type supplies positivity and the prescribed sum, including mixed and repeated sizes.",
+      "nonvacuity": "For each positive n the one-part partition (n) exists, and from n = 3 the range includes mixed part sizes such as (2,1).",
+      "quantifiers": "The proposition ranges over every natural number n and, under the guard 1 ≤ n, every partition of that n.",
+      "scope_and_credit": "Hemmer, Straub, and Westrem state Conjecture 2.3 for any partition of n in arXiv v1, p. 3. Sections 4–5 establish the one-part-size family.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty tail has the single empty choice. A one-part input yields two outcomes, and equal sorted outputs from distinct choices keep their multiplicities.",
+      "clause": "ev-replacement-multiset",
+      "conclusion": "Sorting each output gives precisely the source multiset of cycle types. The power-sum product and the length used by the sign are invariant under this sorting.",
+      "definitions": "The recursion prefixes either 2a or the consecutive pair a,a and appends the resulting lists. Each output occurrence represents one choice history.",
+      "dependencies": "Both sides use the same evTypes list. List.map and List.sum keep all entries, and factors in the MvPolynomial product commute.",
+      "hypotheses": "A partition part a is positive. Both alternatives contribute the same total 2a, so every output has positive parts and total 2n.",
+      "nonvacuity": "An input with r parts yields 2^r list entries. In equation (1.2) the two occurrences of a part of size 2 can give the same sorted outcome in two ways.",
+      "quantifiers": "At each occurrence in the input list both choices extend every outcome from the remaining occurrences, with choices independent across positions.",
+      "scope_and_credit": "The Ev definition is attributed to Tewodros Amdeberhan in §1. The authors illustrate the repeated outcomes explicitly in equation (1.2), p. 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "One- and two-row shapes use two or one trailing zeros. Weak inequalities admit equal row lengths.",
+      "clause": "even-row-shapes",
+      "conclusion": "Each partition of 2n into at most three even parts contributes once to the inner signed sum through its unique triple.",
+      "definitions": "The antidiagonal tuple set fixes the coordinate sum. Filtering by weakly decreasing order and evenness gives exactly the desired zero-padded row shapes.",
+      "dependencies": "Mathlib Finset.Nat.antidiagonalTuple supplies the finite set of tuples of prescribed sum. The decidable order and Even filters select its members.",
+      "hypotheses": "The instantiated size is 2n. All coordinates are natural numbers, and a zero coordinate is even and represents an absent trailing row.",
+      "nonvacuity": "For every admitted n, (2n,0,0) belongs to the set. At n = 1 it is the only left-hand shape.",
+      "quantifiers": "The inner sum takes every tuple in R3 (2 * n). The test Even (μ i) ranges over all three coordinates.",
+      "scope_and_credit": "Equation (1.3), p. 1, defines the family introduced by Amdeberhan, and the authors use its at-most-three-even-row member in (2.4).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a missing final row, the extra variable in the constant-term formula has nonnegative exponents. Its constant term restores the formula in one fewer variable.",
+      "clause": "frobenius-character-coefficient",
+      "conclusion": "The product of factors 1 − x_j/x_i in (5.2) is the Vandermonde divided by x_1²x_2 in three variables. Taking the constant term therefore extracts the coefficient at μ + (2,1,0).",
+      "definitions": "The indices 0,1,2 yield exponent shifts 2,1,0. The polynomial is the ordered Vandermonde times the product of three-variable power sums, with a factor per cycle.",
+      "dependencies": "Mathlib supplies integer multivariate coefficients and power sums. The interpretation as an ordinary irreducible character uses the classical Frobenius formula recorded by the paper.",
+      "hypotheses": "Each shape is a weakly decreasing zero-padded partition of 2n, and each cycle type has positive parts summing to 2n. These are the inputs needed for the classical formula.",
+      "nonvacuity": "At μ = (2,0,0) and τ = (2), the coefficient at (4,1,0) is 1, the value of the ordinary trivial character of S₂.",
+      "quantifiers": "The coefficient interpretation applies to every left-hand shape and to the right-hand rectangle, against every listed cycle type of size 2n.",
+      "scope_and_credit": "Lemma 3.1, p. 5, identifies the Schur coefficient with the character. Equation (5.2), p. 8, gives the constant-term form and p. 9 justifies padding. The fixed Lean result proves the coefficient identity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The left sign is −1 for odd cycle count and +1 for even cycle count. The rectangle is allowed for every positive n, including odd n.",
+      "clause": "signed-and-rectangular-sums",
+      "conclusion": "The positive proposition asserts equality of the integer signed R₃ sum and the unsigned sum of values for (n,n), with the sign on the left alone.",
+      "definitions": "The exponent τ.length is the number of parts of the transformed cycle type. The shape vector ![n, n, 0] represents the ordinary character labeled by (n,n).",
+      "dependencies": "The equality uses the same Ev enumeration on both sides, the finite even-row sum on the left, and the Frobenius coefficient for each character value.",
+      "hypotheses": "The parameter is specialized to N = 1. By Remark 1.1, the even-column shapes of size 2n with at most two rows form the singleton {(n,n)}.",
+      "nonvacuity": "For n = 1 the two cycle types (2) and (1,1) contribute with opposite signs to the left sum. The rectangular character on the right also gives total zero.",
+      "quantifiers": "For each n and partition λ in the domain, both outer sums traverse all occurrences of τ in Ev(λ). The inner quantifier over μ belongs to the left side.",
+      "scope_and_credit": "Equation (2.4) is the authors’ pointwise N = 1 conjecture. The paper proves the single-part-size family. TrureTuring proves the unrestricted frozen coefficient equality.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "db4686da7006b8dc2ccf433ba786646e730eefd5812985744bcfe9ee4c381cf3",
+  "repository": "lean4human/L4H-20261209-075723-FE8D-HemmerStraubWestremEvCharacterIdentity",
+  "reviewer_operation": "site-review-ICFpi3JPo0SAU7xqIbBDJxA4eyOrOBNyb-r3d51GA5M",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The five clauses cover all positive-size partitions, both independent replacements for each part occurrence, the even row shapes and their size, the ordinary-character values via Frobenius coefficients, and the complete signed-to-unsigned identity (2.4). Equation (1.2) fixes multiplicities, Remark 1.1 gives the singleton right-hand shape, and equations (3.1) and (5.2) justify the coefficient convention. Sections 4–5 and the conclusion identify the cases proved in the paper and the general case it leaves open. The frozen source and Lean fragments contain all these obligations.",
+  "source_digest": "f07be5343b586dcf73065b3fdca6f6367adf75647f1e39bbc5ac6ceae400ef7e",
+  "target_id": "proposition"
+}
