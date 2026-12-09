@@ -24,6 +24,30 @@
           "value": "该恒等式将至多有三个偶数行长的形状所给出的带符号特征标和，与单个矩形分拆的特征标和联系起来，并涵盖部件大小不同的分拆。按中心化子阶的倒数加权求和，即得 Amdeberhan 加权恒等式的 $N=1$ 情形。"
         }
       },
+      "review": {
+        "boundary_cases": "At n = 1, λ = (1) has the two Ev choices of cycle types (2) and (1,1). Zero padding permits all shapes of one to three rows, and repeated replacement outcomes contribute independently.",
+        "correspondence": {
+          "conclusion": "At each admissible partition the sum of the signed R₃ character values over all Ev choices equals the sum of the unsigned (n,n) character values over the same choices.",
+          "correspondence": "Sorting the output lists gives the source cycle types with multiplicities, since sorting preserves both the length and the power-sum product. The padded triples and the exponent shift (2,1,0) implement the three-variable Frobenius formula.",
+          "definitions": "Section 1 defines Ev with multiplicities and R₃ as the at-most-three-even-row family. Remark 1.1 supplies the two-row rectangle. Lemma 3.1 and equation (5.2) supply the ordinary-character interpretation.",
+          "hypotheses": "The size n is positive, the input is any partition of n, and the replacement choices act independently on positive part occurrences.",
+          "reviewer": "site-review-ICFpi3JPo0SAU7xqIbBDJxA4eyOrOBNyb-r3d51GA5M",
+          "scope": "The target covers the whole pointwise N = 1 identity. The earlier MathOverflow question, the weighted closed form, the all-N q-series and the explicit bijection are different source claims.",
+          "source_statement": "Conjecture 2.3, equation (2.4), arXiv:2509.02796v1, §2, p. 3, asks for the N = 1 equality at every positive-size partition. Section 6, p. 12, repeats its extension to mixed part sizes."
+        },
+        "dependencies": "The target imports Mathlib for partitions, fixed-sum tuples, shape vector notation and multivariate coefficients. The literature identifies the coefficient with the ordinary character. The solution imports the fixed TrureTuring result, and the target itself is independent of that proof.",
+        "domains": "All n are natural with n ≥ 1. The input has positive parts summing to n. Shapes are triples of natural numbers, cycle types are lists of positive lengths, and the coefficients and signed sums are integers.",
+        "evidence": {
+          "audit_sha256": "d0a4c72f14ebac4a8074c496f3bcb63b9d42e58cf785d9cf77edace86044f28c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "db4686da7006b8dc2ccf433ba786646e730eefd5812985744bcfe9ee4c381cf3"
+        },
+        "nonvacuity": "The single-part partition (n) and the shape (2n,0,0) exist for every admitted n. Every Ev list enumerates exactly 2^r choices for r parts.",
+        "preparer": "site-publication-946a7c915415ffcf20a9520435344afefb039658",
+        "reviewer": "site-review-ICFpi3JPo0SAU7xqIbBDJxA4eyOrOBNyb-r3d51GA5M",
+        "source_sha256": "f07be5343b586dcf73065b3fdca6f6367adf75647f1e39bbc5ac6ceae400ef7e",
+        "target_digest": "b9eb2b2faca5ee26687002526893f55f5f5124c79faf5fd464639a14fec95724"
+      },
       "source": {
         "authors": [
           "David J. Hemmer",
@@ -36,7 +60,7 @@
         "revision": "946a7c915415ffcf20a9520435344afefb039658",
         "sha256": "f07be5343b586dcf73065b3fdca6f6367adf75647f1e39bbc5ac6ceae400ef7e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b9eb2b2faca5ee26687002526893f55f5f5124c79faf5fd464639a14fec95724"
     }
   }
