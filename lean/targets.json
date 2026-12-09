@@ -9,5 +9,35 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-075723-FE8D-HemmerStraubWestremEvCharacterIdentity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $n\\ge 1$ and let $\\lambda\\vdash n$. For each occurrence of a part $a$ in $\\lambda$, independently replace it by either one part $2a$ or two parts $a,a$. Sort the resulting parts into a partition of $2n$, and let $\\operatorname{Ev}(\\lambda)$ be the multiset of these outcomes. Let $R_3(2n)$ consist of the partitions of $2n$ with at most three parts, each even. For partitions $\\mu,\\tau\\vdash 2n$, let $\\chi^\\mu_\\tau$ be the ordinary irreducible character of the symmetric group $S_{2n}$ labeled by $\\mu$, evaluated at cycle type $\\tau$. Let $\\ell(\\tau)$ denote the number of parts of $\\tau$. Does the following identity hold for every such $\\lambda$?\n$$\n\\sum_{\\tau\\in\\operatorname{Ev}(\\lambda)}\\ \\sum_{\\mu\\in R_3(2n)}\n  (-1)^{\\ell(\\tau)}\\chi^\\mu_\\tau\n=\n\\sum_{\\tau\\in\\operatorname{Ev}(\\lambda)}\\chi^{(n,n)}_\\tau.\n$$",
+          "title": "Hemmer–Straub–Westrem Conjecture 2.3 on the Ev character identity",
+          "value": "The identity relates a signed sum over even row shapes with at most three parts to a single rectangular character at every partition, including partitions of mixed part sizes. Summing with reciprocal centralizer weights gives the N = 1 case of Amdeberhan’s weighted equality."
+        },
+        "zh": {
+          "statement": "设 $n\\ge 1$，$\\lambda\\vdash n$。对 $\\lambda$ 中每一次出现的部件 $a$，独立选择将其替换为一个部件 $2a$ 或两个部件 $a,a$。将所得部件排序，得到 $2n$ 的一个分拆。把所有这样得到的分拆记为多重集 $\\operatorname{Ev}(\\lambda)$。令 $R_3(2n)$ 为 $2n$ 的所有至多有三个部件且各部件均为偶数的分拆。对 $\\mu,\\tau\\vdash 2n$，记 $\\chi^\\mu_\\tau$ 为对称群 $S_{2n}$ 中由 $\\mu$ 标记的普通不可约特征标在循环型 $\\tau$ 上的值，并记 $\\ell(\\tau)$ 为 $\\tau$ 的部件数。对每个这样的 $\\lambda$，下列恒等式是否成立？\n$$\n\\sum_{\\tau\\in\\operatorname{Ev}(\\lambda)}\\ \\sum_{\\mu\\in R_3(2n)}\n  (-1)^{\\ell(\\tau)}\\chi^\\mu_\\tau\n=\n\\sum_{\\tau\\in\\operatorname{Ev}(\\lambda)}\\chi^{(n,n)}_\\tau.\n$$",
+          "title": "Hemmer–Straub–Westrem 猜想 2.3（Ev 特征标恒等式）",
+          "value": "该恒等式将至多有三个偶数行长的形状所给出的带符号特征标和，与单个矩形分拆的特征标和联系起来，并涵盖部件大小不同的分拆。按中心化子阶的倒数加权求和，即得 Amdeberhan 加权恒等式的 $N=1$ 情形。"
+        }
+      },
+      "source": {
+        "authors": [
+          "David J. Hemmer",
+          "Armin Straub",
+          "Karlee J. Westrem"
+        ],
+        "locator": "arXiv:2509.02796v1, §2, Conjecture 2.3 (N = 1 version), equation (2.4), p. 3. See §1, pp. 1–2, for the definitions.",
+        "path": "README.md",
+        "prior_credit": "Hemmer, Straub, and Westrem pose the N = 1 case of Amdeberhan’s broader question and prove the identity for partitions with a single part size in §§4–5. The fixed TrureTuring declaration proves the full identity in the Frobenius coefficient model. The identification with ordinary character values comes from the classical Frobenius formula.",
+        "revision": "946a7c915415ffcf20a9520435344afefb039658",
+        "sha256": "f07be5343b586dcf73065b3fdca6f6367adf75647f1e39bbc5ac6ceae400ef7e"
+      },
+      "state": "preparing",
+      "target_digest": "b9eb2b2faca5ee26687002526893f55f5f5124c79faf5fd464639a14fec95724"
+    }
+  }
 }
